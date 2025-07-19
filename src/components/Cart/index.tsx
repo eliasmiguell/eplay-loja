@@ -64,13 +64,17 @@ const Cart = () => {
           Total de {formataPreco(getTotalPrice())}{' '}
           <span> Em até 6x sem juros</span>
         </Prices>
-        <Button
-          type={'button'}
-          title="Clique para continuar com a compra"
-          onClick={continueToCheckout}
-        >
-          Continuar com a compra
-        </Button>
+        {items.length > 0 ? (
+          <Button
+            type={'button'}
+            title="Clique para continuar com a compra"
+            onClick={continueToCheckout}
+          >
+            Continuar com a compra
+          </Button>
+        ) : (
+          <p>Nenhum item no carrinho</p>
+        )}
       </Sidebar>
     </CartContainer>
   )
