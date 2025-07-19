@@ -1,7 +1,17 @@
 import Banner from '../../Banner'
 import ProductList from '../../Product/ProductList'
 
-import { useGetOnSaleQuery, useGetSoonQuery } from '../../../services/api'
+import {
+  useGetOnSaleQuery,
+  useGetSoonQuery,
+  useGetFeaturedGameQuery,
+  useGetActionGamesQuery,
+  useGetSportGamesQuery,
+  useGetRpgGamesQuery,
+  useGetFightGamesQuery,
+  useGetGameQuery,
+  useGetSilutationGamesQuery
+} from '../../../services/api'
 
 export interface GalleryItem {
   type: 'image' | 'Video'
@@ -34,7 +44,19 @@ export type Game = {
 const Home = () => {
   const { data: onseleGames } = useGetOnSaleQuery()
   const { data: soonGames } = useGetSoonQuery()
-
+  const { data: featuredGame } = useGetFeaturedGameQuery()
+  const { data: actionGames } = useGetActionGamesQuery()
+  const { data: sportGames } = useGetSportGamesQuery()
+  const { data: rpgGames } = useGetRpgGamesQuery()
+  const { data: fightGames } = useGetFightGamesQuery()
+  const { data: game } = useGetGameQuery('1')
+  const { data: silutationGames } = useGetSilutationGamesQuery()
+  console.log('featuredGame', featuredGame)
+  console.log('actionGames', actionGames)
+  console.log('sportGames', sportGames)
+  console.log('rpgGames', rpgGames)
+  console.log('fightGames', fightGames)
+  console.log('game', game)
   if (onseleGames && soonGames) {
     return (
       <>

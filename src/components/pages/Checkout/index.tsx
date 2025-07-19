@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import Button from '../../Button'
 import Card from '../../Card'
 import { InputGroup, Row, TagButton } from './styles'
@@ -11,6 +12,7 @@ import * as Yup from 'yup'
 
 const Checkout = () => {
   const [payWithCard, setPayWithCard] = useState(false)
+  const navigate = useNavigate()
 
   const form = useFormik({
     initialValues: {
@@ -72,6 +74,7 @@ const Checkout = () => {
     }),
     onSubmit: (values) => {
       console.log(values)
+      navigate('/confirmation')
     }
   })
 
@@ -88,7 +91,7 @@ const Checkout = () => {
         <>
           <Row>
             <InputGroup>
-              <label htmlFor="fullName">Nome</label>
+              <label htmlFor="fullName">Nome completo</label>
               <input
                 id="fullName"
                 type="text"
@@ -102,7 +105,7 @@ const Checkout = () => {
             <InputGroup>
               <label htmlFor="email">E-mail</label>
               <input
-                id="emial"
+                id="email"
                 type="email"
                 name="email"
                 value={form.values.email}
@@ -320,7 +323,11 @@ const Checkout = () => {
         </>
       </Card>
 
-      <Button type="button" title="Clique para finalizar a compra">
+      <Button
+        type="button"
+        title="Clique para finalizar a compra"
+        onClick={() => form.handleSubmit()}
+      >
         Finalizar compra
       </Button>
     </form>

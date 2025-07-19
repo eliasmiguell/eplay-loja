@@ -32,8 +32,12 @@ const carteSlice = createSlice({
     },
     close: (state) => {
       state.isOpen = false
+    },
+    clear: (state) => {
+      state.items = []
+      state.isOpen = false
     }
   }
 })
-export const { add, open, close, remove } = carteSlice.actions
+export const { add, open, close, remove, clear } = carteSlice.actions
 export default carteSlice.reducer

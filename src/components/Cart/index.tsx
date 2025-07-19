@@ -1,5 +1,6 @@
 /* eslint-disable react-hooks/rules-of-hooks */
 import Button from '../Button'
+import { useNavigate } from 'react-router-dom'
 
 import {
   Overlay,
@@ -21,10 +22,17 @@ import { formataPreco } from '../Product/ProductList'
 const Cart = () => {
   const { isOpen, items } = useSelector((state: RootReducer) => state.cart)
   const dispatch = useDispatch()
+  const navigate = useNavigate()
 
   const closeCart = () => {
     dispatch(close())
   }
+
+  const continueToCheckout = () => {
+    dispatch(close())
+    navigate('/checkout')
+  }
+
   const getTotalPrice = () => {
     return items.reduce((acumulador, valorAtual) => {
       return (acumulador += valorAtual.prices.current!)
@@ -56,7 +64,11 @@ const Cart = () => {
           Total de {formataPreco(getTotalPrice())}{' '}
           <span> Em até 6x sem juros</span>
         </Prices>
-        <Button type={'button'} title="Clique para continuar com a compra">
+        <Button
+          type={'button'}
+          title="Clique para continuar com a compra"
+          onClick={continueToCheckout}
+        >
           Continuar com a compra
         </Button>
       </Sidebar>

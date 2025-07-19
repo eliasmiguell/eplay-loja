@@ -22,14 +22,15 @@ export const CartContainer = styled.div`
   height: 100%;
   display: none;
   justify-content: flex-end;
-  z-index: 1;
-  is-open {
+  z-index: 1000;
+
+  &.is-open {
     display: flex;
   }
 `
 export const Sidebar = styled.aside`
   background-color: ${cores.cinza};
-  z-index: 1;
+  z-index: 1001;
   padding: 40px 16px 0 16px;
   max-width: 360px;
   width: 100%;
